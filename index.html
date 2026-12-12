@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Memorias</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c3e50">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+  <!-- Barra superior solo visible en celulares -->
+  <header class="mobile-header">
+    <button id="btn-menu" aria-label="Abrir índice">☰ Historias</button>
+    <div class="font-controls">
+      <button id="font-dec" title="Reducir letra">A-</button>
+      <button id="font-inc" title="Aumentar letra">A+</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Barra lateral izquierda -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2>Mis Memorias</h2>
+        <button id="btn-close" class="close-btn">✕</button>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="Buscar historia o palabra...">
+      </div>
+
+      <nav id="sections-nav" class="sections-nav"></nav>
+    </aside>
+
+    <!-- Área de lectura -->
+    <main class="reader-container">
+      <div class="desktop-tools">
+        <button id="font-dec-desk" title="Reducir letra">A-</button>
+        <button id="font-inc-desk" title="Aumentar letra">A+</button>
+      </div>
+
+      <article id="article-content" class="article-content">
+        <p class="loading">Cargando historias...</p>
+      </article>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "festival-primavera",
+    "seccion": "Niño",
+    "titulo": "El festival de primavera",
+    "bajada": "Aquella mañana en el patio de la escuela con el sol de marzo.",
+    "imagen": "",
+    "archivo": "historias/festival.md"
+  },
+  {
+    "id": "primer-dia-facultad",
+    "seccion": "Universidad",
+    "titulo": "Primer día en ingeniería",
+    "bajada": "El olor a libros nuevos y circuitos en el primer semestre.",
+    "imagen": "",
+    "archivo": "historias/universidad.md"
+  }
+]
