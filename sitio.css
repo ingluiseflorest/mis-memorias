@@ -46,3 +46,37 @@
     .site-surface .site-reader { padding: 25px 20px; }
     .site-surface h1 { font-size: 29px; }
 }
+
+/* Sin JavaScript el índice sigue siendo una lista legible. La mejora abre un
+   panel independiente: nunca empuja la historia debajo de todas las secciones. */
+.site-surface {position:relative;}
+.site-surface .site-menu-toggle,.site-surface .site-nav-close,.site-surface .site-fold {display:none;}
+.site-surface .site-nav-heading {font-weight:700;margin-bottom:14px;}
+.site-navigation-ready .site-menu-toggle,.site-navigation-ready .site-nav-close,.site-navigation-ready .site-fold {display:inline-block;}
+.site-surface button {cursor:pointer;font:14px 'Segoe UI',sans-serif;border:1px solid #9ab3a1;border-radius:5px;padding:8px 12px;background:#fff;color:#215c46;}
+.site-surface button:hover {background:#e1ebe0;}
+.site-surface button:focus {outline:2px solid #a57c3e;outline-offset:2px;}
+.site-surface .site-menu-toggle {float:right;margin:0 0 0 16px;white-space:nowrap;}
+.site-navigation-ready .site-header {min-height:84px;}
+.site-navigation-ready .site-header > a {display:inline-block;max-width:calc(100% - 155px);font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.site-navigation-ready .site-header > span {display:none;}
+.site-navigation-ready .site-layout,.site-navigation-ready .site-reader {display:block;width:100%;}
+.site-navigation-ready .site-reader {max-width:960px;margin:0 auto;min-height:65vh;}
+.site-navigation-ready .site-nav {display:none;position:absolute;top:84px;left:0;width:340px;max-width:90%;max-height:calc(100vh - 100px);overflow-y:auto;background:#fafbf6;box-shadow:5px 7px 24px rgba(27,52,40,.2);border-right:1px solid #ccd9ca;border-bottom:1px solid #ccd9ca;z-index:4;padding:15px 16px;}
+.site-navigation-ready .site-nav-heading {display:block;min-height:40px;border-bottom:1px solid #dce1d5;padding-bottom:10px;}
+.site-navigation-ready .site-nav-close {float:right;font-size:12px;padding:4px 8px;}
+.site-navigation-ready .site-nav-group {position:relative;margin:12px 0;}
+.site-navigation-ready .site-nav .site-section-link {margin:0 40px 4px 0;min-height:38px;padding:7px 5px;}
+.site-navigation-ready .site-fold {position:absolute;top:0;right:0;width:34px;height:34px;padding:0;font-size:22px;line-height:28px;}
+.site-navigation-ready .site-nav .site-story-link {margin-left:8px;font-size:13px;}
+.site-public .site-navigation-ready {padding-top:84px;}
+.site-public .site-navigation-ready .site-header {position:fixed;top:0;left:0;right:0;height:84px;z-index:5;padding:18px 24px;box-shadow:0 1px 8px rgba(27,52,40,.08);}
+.site-public .site-navigation-ready .site-header > a {max-width:calc(100% - 155px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.site-public .site-navigation-ready .site-nav {position:fixed;top:84px;bottom:0;max-height:none;}
+@media (max-width:720px) {
+    .site-navigation-ready .site-header {padding:18px 14px;}
+    .site-public .site-navigation-ready .site-header {padding:18px 14px;}
+    .site-navigation-ready .site-header > a {font-size:21px;max-width:calc(100% - 145px);}
+    .site-surface .site-menu-toggle {font-size:13px;padding:8px;margin-left:8px;}
+    .site-navigation-ready .site-reader {padding:25px 20px;}
+}
