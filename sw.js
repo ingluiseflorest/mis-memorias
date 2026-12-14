@@ -1,36 +1,3 @@
-const CACHE_NAME = 'memorias-v1';
-const ASSETS = [
-  './',
-  './index.html',
-  './styles.css',
-  './app.js',
-  './indice.json',
-  'https://cdn.jsdelivr.net/npm/marked/marked.min.js'
-];
-
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
-  );
-});
-
-self.addEventListener('fetch', e => {
-  e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
-        return res;
-      })
-      .catch(() => caches.match(e.request))
-  );
-});
+/* PublicadorHistorias: transicion-v1 */
+self.addEventListener('install',function(e){e.waitUntil(self.skipWaiting());});
+self.addEventListener('activate',function(e){var scope=self.registration.scope;e.waitUntil(caches.keys().then(function(ns){return Promise.all(ns.filter(function(n){return /^memorias-v[0-9]+$/.test(n);}).map(function(n){return caches.open(n).then(function(c){return c.keys().then(function(rs){return Promise.all(rs.filter(function(r){return r.url.indexOf(scope)===0;}).map(function(r){return c.delete(r);}));});});}));}).then(function(){return self.clients.claim();}).then(function(){return self.registration.unregister();}).then(function(){return self.clients.matchAll({type:'window'});}).then(function(cs){return Promise.all(cs.filter(function(c){return c.url.indexOf(scope)===0;}).map(function(c){return c.navigate(c.url).catch(function(){});}));}));});
